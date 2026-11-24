@@ -53,6 +53,40 @@ const portfolio = {
   /* ---------- Projects ---------- */
   projects: [
     {
+      id: "satisview",
+      title: "SatisView",
+      subtitle: "Campus satisfaction analytics platform for PENS",
+      categories: ["data-eng", "dashboard", "web"],
+      type: "Team project",
+      stack: ["Python", "Apache Kafka", "Apache Airflow", "Hadoop HDFS", "PostgreSQL", "React", "D3.js", "Node.js (Express)", "Tailwind CSS", "scikit-learn", "Sastrawi", "Docker Compose", "JWT"],
+      summary: "An end-to-end platform that collects, processes, analyzes and visualizes satisfaction surveys from five respondent groups at PENS in one automated, validated and secure data pipeline.",
+      description: [
+        "SatisView is an end-to-end platform for service and facility satisfaction surveys at the Electronic Engineering Polytechnic Institute of Surabaya (PENS). It covers five respondent groups (students, lecturers, staff, partnership partners and procurement partners) and answers three questions for campus leaders: how satisfied each group is, which aspects should be improved first, and what respondents talk about in their comments.",
+        "Responses arrive through two paths: Google Form sheets synced from Google Drive every 6 hours, and the SatisView web questionnaire streamed through Apache Kafka. A Python consumer batches, deduplicates and validates the messages, writes them to the Hadoop HDFS data lake and commits the offset only after the file is verified. Apache Airflow then runs preprocessing, analysis and ingestion for each respondent group, with contract-based validation at every stage, so one failed group never stops the others and the previous data stays in place when validation fails.",
+        "The analysis computes a satisfaction index and service grade per aspect following IKM PermenPANRB 14/2017, a priority score that combines dissatisfaction, respondent choices and comment frequency, a 2D and 3D perception map with Multidimensional Scaling, and Indonesian text analytics with Sastrawi stemming. Results are loaded into PostgreSQL and served through a Node.js and Express API to a React and D3.js dashboard with JWT login, three views (KPI, Mapping Analytics and Text Analytics) and a PDF report download. The whole stack runs as 13 services on Docker Compose. The screenshots use synthetic data processed by the real pipeline, so the figures are not actual survey results."
+      ],
+      highlights: [
+        { value: "5", label: "respondent groups surveyed" },
+        { value: "2", label: "intake paths: Google Form and web form via Kafka" },
+        { value: "3", label: "dashboard views: KPI, mapping and text" },
+        { value: "13", label: "services on Docker Compose" }
+      ],
+      links: [
+        { label: "GitHub", url: "https://github.com/intananggreini99/SatisViewProject", icon: "b-github" }
+      ],
+      images: [
+        { src: "satisview-landing", caption: "Landing page: features, data flow and access to the questionnaire or dashboard" },
+        { src: "satisview-architecture", caption: "System architecture: Google Drive and web form intake, Kafka, HDFS, Airflow, PostgreSQL and a JWT-secured dashboard, all on Docker" },
+        { src: "satisview-methodology", caption: "Analysis methodology: a Likert branch (validity, reliability, CA, MDS, CFA) and a text branch (preprocessing, aspect frequency, ranking)" },
+        { src: "satisview-login", caption: "Access page: respondents pick a role without an account, while managers sign in with JWT" },
+        { src: "satisview-questionnaire", caption: "Web questionnaire: one section per page, a progress tracker and auto-saved drafts" },
+        { src: "satisview-kpi", caption: "KPI dashboard: total index and grade, top services, improvement priorities and per-item scores" },
+        { src: "satisview-mapping", caption: "Mapping Analytics: MDS perception map of service and facility aspects with the Stress-1 value" },
+        { src: "satisview-text", caption: "Text Analytics: top comment topics, frequent words and comments per aspect" },
+        { src: "satisview-mobile", caption: "Responsive layout: access page, questionnaire and dashboard on a phone" }
+      ]
+    },
+    {
       id: "riskfinder",
       title: "RiskFinder",
       coverPosition: "center 62%",
