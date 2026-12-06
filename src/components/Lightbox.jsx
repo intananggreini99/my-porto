@@ -55,7 +55,7 @@ export default function Lightbox({ items, start = 0, onClose }) {
       </div>
 
       <div
-        className="relative grid min-h-0 place-items-center px-2 md:px-[72px]"
+        className="relative grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center px-2 md:px-[72px]"
         onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       >
         <img

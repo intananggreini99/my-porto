@@ -347,9 +347,27 @@ const portfolio = {
   /* ---------- Achievements ---------- */
   achievements: [
     {
+      tag: "Training certificate", year: "2026", icon: "i-badge-check", tone: "blue",
+      title: "Associate Data Scientist + Python", org: "Digital Talent Scholarship 2026, Komdigi",
+      text: "National 31-hour training from the Digital Talent Academy, covering Python, Pandas, NumPy, Scikit-Learn, data scraping, data exploration, data cleansing and data annotation.",
+      doc: {
+        pdf: "files/Certificate_Associate_Data_Scientist_Komdigi_2026.pdf",
+        pages: [
+          { src: "ads-1", caption: "Certificate of completion: Associate Data Scientist + Python (Nasional), Digital Talent Scholarship 2026" },
+          { src: "ads-2", caption: "Training materials: 31 training hours in total" }
+        ]
+      }
+    },
+    {
       tag: "Certification", year: "2024", icon: "i-award", tone: "blue",
       title: "MikroTik Certified Network Associate (MTCNA)", org: "MikroTik",
-      text: "Industry certification for MikroTik RouterOS, covering network configuration, routing, bridging, wireless and firewall fundamentals."
+      text: "Industry certification for MikroTik RouterOS, covering network configuration, routing, bridging, wireless and firewall fundamentals.",
+      doc: {
+        pdf: "files/Certificate_MTCNA_MikroTik_2024.pdf",
+        pages: [
+          { src: "mtcna-1", caption: "MikroTik Certified Network Associate (MTCNA) certificate, issued 22 April 2024" }
+        ]
+      }
     },
     {
       tag: "Academic", year: "2024 to now", icon: "i-graduation-cap", tone: "gold",

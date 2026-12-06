@@ -1,9 +1,14 @@
 import data from "../data/portfolio";
-import { cn } from "../lib/utils";
-import { cardClass, Icon, IconTile, Reveal, SectionHeader } from "./ui";
+import { asset, cn } from "../lib/utils";
+import { Button, cardClass, Icon, IconTile, Reveal, SectionHeader } from "./ui";
 
-export default function Credentials() {
+const IMG = "assets/img/certificates/";
+
+export default function Credentials({ onOpen }) {
   const n = data.achievements.length;
+  const view = (doc) =>
+    onOpen(doc.pages.map((p) => ({ src: asset(`${IMG}${p.src}.webp`), caption: p.caption })), 0);
+
   return (
     <section id="credentials" aria-labelledby="credentials-title" className="pt-24 xl:pt-30">
       <SectionHeader id="credentials-title" size="sub" lines={["Certified Skills & Academic"]} accent="Record" />
@@ -28,6 +33,16 @@ export default function Credentials() {
                 <span className={cn("font-accent text-[22px] leading-none font-semibold italic", gold ? "text-gold-400" : "text-blue-200")}>{a.year}</span>
               </div>
               <p className="mt-[18px] leading-[1.7] text-muted">{a.text}</p>
+              {a.doc && (
+                <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+                  <Button as="button" type="button" variant="ghost" size="sm" className="px-4 sm:px-5" onClick={() => view(a.doc)}>
+                    View certificate <Icon id="i-images" />
+                  </Button>
+                  <Button href={asset(a.doc.pdf)} download variant="ghost" size="sm" className="px-4 sm:px-5" aria-label={`Download PDF: ${a.title}`}>
+                    PDF <Icon id="i-download" />
+                  </Button>
+                </div>
+              )}
               <div className="mt-auto flex items-center gap-3.5 pt-[22px]">
                 <IconTile icon={a.icon} tone={gold ? "gold" : "blue"} className="size-12 rounded-full" />
                 <div className="min-w-0">

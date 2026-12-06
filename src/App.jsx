@@ -54,7 +54,7 @@ export default function App() {
           <About />
           <Skills />
           <Projects onOpen={(id) => setProjectId(id)} />
-          <Credentials />
+          <Credentials onOpen={openViewer} />
           <Activities onOpen={openViewer} />
           <Contact />
           <Footer />
